@@ -84,10 +84,12 @@ addEventListener('animationend',onEnd,true);t1=setTimeout(function(){open(0)},60
 //   "-m" file); it plays from the start in view and pauses out of view. With reduced motion it
 //   stays on the poster. The tile's outer frame is what gets watched: the video itself is clipped
 //   to nothing until its curtain opens, so it would only count as near once already on screen.
+//   A request that got no answer at all within 9 seconds is sent again, up to three times.
 const pageScript = `(function(){var d=document.documentElement,mm=function(q){return matchMedia(q).matches},still=mm('(prefers-reduced-motion: reduce)'),phone=mm('(max-width: 767px)');
 if(!('IntersectionObserver' in window)){d.classList.remove('js-motion');return}
 var reveal=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.setAttribute('data-inview','');reveal.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px',threshold:.01});
-function attach(v){if(!v.poster)v.poster=v.dataset.poster;if(!still&&!v.getAttribute('src')){v.src=phone?v.dataset.clip.replace(/\\.mp4$/,'-m.mp4'):v.dataset.clip}}
+function attach(v){if(!v.poster)v.poster=v.dataset.poster;if(!still&&!v.getAttribute('src')){v.src=phone?v.dataset.clip.replace(/\\.mp4$/,'-m.mp4'):v.dataset.clip;watch(v,0)}}
+function watch(v,n){setTimeout(function(){if(v.readyState||n>2)return;v.load();resume(v);watch(v,n+1)},9000)}
 function resume(v){if(v.__in&&v.paused&&!still){var p=v.play();if(p)p.catch(function(){})}}
 var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){near.unobserve(e.target);attach(e.target.__v)}})},{rootMargin:'1000px 0px'});
 var view=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target.__v;v.__in=e.isIntersecting;if(!v.__in){v.pause();return}attach(v);if(v.currentTime)v.currentTime=0;resume(v)})},{threshold:.3});
