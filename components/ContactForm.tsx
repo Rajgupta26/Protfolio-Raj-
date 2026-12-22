@@ -36,7 +36,7 @@ function Letter({ onAnother }: { onAnother: () => void }) {
   };
   const err = (k: ContactField) => (edited[k] ? undefined : state.errors?.[k]);
   const allFixed = !!state.errors && Object.keys(state.errors).every((k) => edited[k as ContactField]);
-  const stamp = contact.topics.find((t) => t.value === topic) ?? contact.topics.find((t) => t.stamp === "Hello")!;
+  const stamp = contact.topics.find((t) => t.value === topic) ?? contact.blankStamp;
 
   // Submitted by hand rather than through the form's action alone, because React clears a form
   // after its action runs, which would drop the chosen topic when a send fails.

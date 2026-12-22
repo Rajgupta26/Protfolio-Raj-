@@ -269,13 +269,13 @@ export const stack = [
 export const contact = {
   lead: "Have a website, CRM or a manual process you'd like automated? I'd love to hear about it.",
   // What the letter is about: the button's text, which is also the subject line Raj receives.
-  // `stamp` and `tint` dress the envelope's stamp. Until one is picked it says Hello.
+  // `stamp` and `tint` dress the envelope's stamp. Until one is picked it is `blankStamp`.
+  blankStamp: { stamp: "Hello", tint: "#e8dcc8" },
   topics: [
-    { value: "A website", stamp: "Website", tint: "#cdbb9a" },
-    { value: "An app", stamp: "App", tint: "#b9a064" },
-    { value: "A CRM", stamp: "CRM", tint: "#9aa3b8" },
-    { value: "An automation", stamp: "Automation", tint: "#dccdb3" },
-    { value: "Just saying hello", stamp: "Hello", tint: "#e8dcc8" },
+    { value: "Website", stamp: "Website", tint: "#cdbb9a" },
+    { value: "App", stamp: "App", tint: "#b9a064" },
+    { value: "CRM", stamp: "CRM", tint: "#9aa3b8" },
+    { value: "Automation", stamp: "Automation", tint: "#dccdb3" },
     { value: "Something else", stamp: "Idea", tint: "#c9b48a" },
   ],
 };
