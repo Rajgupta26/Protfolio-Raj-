@@ -10,6 +10,10 @@ const initial: ContactState = { status: "idle", message: "" };
 const EASE = "cubic-bezier(.7,0,.2,1)";
 const SETTLE = "cubic-bezier(.2,.7,.1,1)";
 
+// Keeps a blank at least as wide as its text. CSS field-sizing alone misses text filled in by the
+// browser's autofill, and some browsers don't support it.
+const fit = (text: string) => ({ minWidth: `min(100%, max(7.5em, ${text.length + 2}ch))` });
+
 // The contact form is a letter to Raj. The envelope beside it addresses itself while someone
 // types, its stamp follows the topic, and once the message has really been sent the letter goes
 // into the envelope, gets postmarked and leaves.
@@ -129,6 +133,7 @@ function Letter({ onAnother }: { onAnother: () => void }) {
                     autoComplete="name"
                     required
                     value={values.name}
+                    style={fit(values.name)}
                     onChange={set("name")}
                     aria-invalid={!!err("name")}
                     aria-describedby={err("name") ? "err-name" : undefined}
@@ -185,6 +190,7 @@ function Letter({ onAnother }: { onAnother: () => void }) {
                     autoComplete="email"
                     required
                     value={values.email}
+                    style={fit(values.email)}
                     onChange={set("email")}
                     aria-invalid={!!err("email")}
                     aria-describedby={err("email") ? "err-email" : undefined}
