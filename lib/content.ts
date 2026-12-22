@@ -279,7 +279,3 @@ export const contact = {
     { value: "Something else", stamp: "Idea", tint: "#c9b48a" },
   ],
 };
-
-export const credits = [
-  { label: "Photography: Unsplash", href: "https://unsplash.com" },
-];

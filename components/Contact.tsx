@@ -1,4 +1,4 @@
-import { contact, credits, nav, person, socials } from "@/lib/content";
+import { contact, nav, person, socials } from "@/lib/content";
 import { Arrow } from "./Arrow";
 import { ContactForm } from "./ContactForm";
 import { MumbaiTime } from "./MumbaiTime";
@@ -107,16 +107,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="mt-7 flex justify-between gap-4 border-t border-paper/20 pt-5 text-[12px] text-paper/70 md:mt-10 md:pt-6">
-            <p>© 2026 {person.name}</p>
-            <p className="flex flex-wrap justify-end gap-x-5 gap-y-1">
-              {credits.map((c) => (
-                <a key={c.href} href={c.href} target="_blank" rel="noopener" className="hover:text-paper">
-                  {c.label}
-                </a>
-              ))}
-            </p>
-          </div>
+          <p className="mt-7 border-t border-paper/20 pt-5 text-[12px] text-paper/70 md:mt-10 md:pt-6">© 2026 {person.name}</p>
         </div>
       </div>
     </footer>
