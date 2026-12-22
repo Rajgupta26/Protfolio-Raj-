@@ -1,7 +1,7 @@
 import { contact, credits, nav, person, socials } from "@/lib/content";
 import { Arrow } from "./Arrow";
-import { Autographs, MumbaiTime } from "./Autograph";
 import { ContactForm } from "./ContactForm";
+import { MumbaiTime } from "./MumbaiTime";
 import { Words } from "./Words";
 import { SiteLink } from "./SiteLink";
 
@@ -60,8 +60,13 @@ export function Footer() {
             <Words text="Let's make it official" />
           </p>
 
-          <div className="mt-[clamp(32px,4cqw,72px)]">
-            <Autographs />
+          <div className="mt-[clamp(28px,3.4cqw,56px)] flex flex-col items-start gap-x-16 gap-y-8 md:flex-row md:items-center md:justify-between">
+            <p className="max-w-[44ch] text-[clamp(16px,1.4cqw,20px)] leading-relaxed text-paper/85" data-reveal="up">
+              {person.name}, full-stack developer in Mumbai and {person.now.role.toLowerCase()} at {person.now.org}.
+            </p>
+            <SiteLink href="/#contact-form" className="pill shrink-0 border-paper bg-paper text-ink">
+              Write me a letter <Arrow />
+            </SiteLink>
           </div>
 
           <div className="mt-[clamp(56px,6cqw,100px)] flex flex-col gap-x-16 gap-y-10 md:flex-row md:justify-between">

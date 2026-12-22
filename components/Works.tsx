@@ -22,7 +22,7 @@ function ShotArt({ project, src, bg }: { project: Project; src: string; bg: stri
         }`}
         data-speed="-0.05"
       >
-        <div className="overflow-hidden rounded-[6px] bg-white shadow-[0_34px_60px_-24px_rgba(20,28,48,.55)] ring-1 ring-black/10">
+        <div className="overflow-hidden rounded-[6px] bg-[#f7f1e5] shadow-[0_34px_60px_-24px_rgba(20,28,48,.55)] ring-1 ring-black/10">
           <div className="flex h-[22px] items-center gap-[5px] border-b border-black/10 bg-[#f7f1e5] px-2.5">
             <span className="size-[7px] rounded-full bg-black/15" />
             <span className="size-[7px] rounded-full bg-black/15" />

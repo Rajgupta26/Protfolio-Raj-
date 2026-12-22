@@ -120,8 +120,7 @@ export function Hero() {
               alt={person.name}
               fill
               preload
-              quality={90}
-              sizes="(max-width: 767px) 130vw, 60vw"
+              sizes="(max-width: 767px) 110vw, 60vw"
               className="object-contain object-top"
             />
           </div>

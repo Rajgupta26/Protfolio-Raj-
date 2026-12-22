@@ -58,6 +58,11 @@ export const viewport: Viewport = {
 //    exit flies the signature onto the header logo via CSS variables on <html> (React's markup
 //    is never touched).
 const motionFlag = `(function(){var d=document.documentElement;d.classList.add('js-motion');setTimeout(function(){if(!d.classList.contains('motion-ready'))d.classList.remove('js-motion')},4500);
+
+// One of the site's own scripts failed to download (patchy signal, or a new version was just
+// published): reload once.
+addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&/_next/.test(t.src)){try{if(!sessionStorage.getItem('retry')){sessionStorage.setItem('retry','1');location.reload()}}catch(x){}}},true);
+addEventListener('load',function(){setTimeout(function(){try{if(window.__hydrated)sessionStorage.removeItem('retry')}catch(x){}},3000)});
 var show=false;try{show=location.pathname==='/'&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
 if(!show)return;d.classList.add('is-splash');var state=0,t1;
 function open(hold){if(state)return;state=1;clearTimeout(t1);removeEventListener('animationend',onEnd,true);setTimeout(exit,hold)}
@@ -70,6 +75,25 @@ d.classList.add('is-splash-exit');setTimeout(done,880)}
 function onEnd(e){var t=e.target;if(t&&t.classList&&t.classList.contains('sig-underline'))open(450)}
 addEventListener('animationend',onEnd,true);t1=setTimeout(function(){open(0)},6000);
 ['wheel','touchstart','keydown','pointerdown'].forEach(function(n){addEventListener(n,function(){if(state===0){d.classList.add('is-splash-skip');open(200)}},{passive:true})})})();`;
+
+// Runs as soon as the HTML has arrived, without waiting for the site's scripts, which can take
+// many seconds on a weak phone signal. window.__page() is safe to call again: components/Motion.tsx
+// does so after client-side navigations.
+// - [data-reveal] elements get data-inview when they scroll in (CSS does the animation).
+// - video[data-clip]: poster and file are attached when the clip is near (phones get the lighter
+//   "-m" file); it plays from the start in view and pauses out of view. With reduced motion it
+//   stays on the poster. The tile's outer frame is what gets watched: the video itself is clipped
+//   to nothing until its curtain opens, so it would only count as near once already on screen.
+const pageScript = `(function(){var d=document.documentElement,mm=function(q){return matchMedia(q).matches},still=mm('(prefers-reduced-motion: reduce)'),phone=mm('(max-width: 767px)');
+if(!('IntersectionObserver' in window)){d.classList.remove('js-motion');return}
+var reveal=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.setAttribute('data-inview','');reveal.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px',threshold:.01});
+function attach(v){if(!v.poster)v.poster=v.dataset.poster;if(!still&&!v.getAttribute('src')){v.src=phone?v.dataset.clip.replace(/\\.mp4$/,'-m.mp4'):v.dataset.clip}}
+function resume(v){if(v.__in&&v.paused&&!still){var p=v.play();if(p)p.catch(function(){})}}
+var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){near.unobserve(e.target);attach(e.target.__v)}})},{rootMargin:'1000px 0px'});
+var view=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target.__v;v.__in=e.isIntersecting;if(!v.__in){v.pause();return}attach(v);if(v.currentTime)v.currentTime=0;resume(v)})},{threshold:.3});
+window.__page=function(){document.querySelectorAll('[data-reveal]:not([data-inview])').forEach(function(el){reveal.observe(el)});
+document.querySelectorAll('video[data-clip]').forEach(function(v){if(v.__on)return;v.__on=1;v.muted=true;var box=v.closest('[data-reveal]')||v;box.__v=v;near.observe(box);view.observe(box);v.addEventListener('canplay',function(){resume(v)})});d.classList.add('motion-ready')};
+window.__page()})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -84,6 +108,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         {children}
         <SoundToggle />
+        <script dangerouslySetInnerHTML={{ __html: pageScript }} />
       </body>
     </html>
   );

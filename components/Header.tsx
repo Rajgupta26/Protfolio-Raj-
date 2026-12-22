@@ -6,8 +6,8 @@ import { nav, person } from "@/lib/content";
 import { Arrow } from "./Arrow";
 import { SiteLink } from "./SiteLink";
 
-// Always-visible header. Transparent while it sits inside the hero panel, solid white once
-// the page scrolls, so it never fights the sections underneath.
+// Always-visible header on the page's own beige, so nothing ever shows through it, even before
+// the scripts load. A hairline appears once the page scrolls.
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string | null>(null);
@@ -47,10 +47,8 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,translate] duration-500 ${
-        scrolled || open
-          ? "bg-paper shadow-[0_1px_0_var(--line)]"
-          : "translate-y-[var(--gutter)] bg-transparent"
+      className={`fixed inset-x-0 top-0 z-50 bg-paper transition-shadow duration-500 ${
+        scrolled || open ? "shadow-[0_1px_0_var(--line)]" : ""
       }`}
     >
       <div className="flex h-[var(--header-h)] items-center justify-between gap-6 px-[calc(var(--gutter)+clamp(14px,2.6vw,44px))]">

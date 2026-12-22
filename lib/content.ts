@@ -194,12 +194,6 @@ export const beyond = {
 };
 
 export const about = {
-  craft:
-    "Websites, CRMs, AI software and automation: full-stack work that replaces manual effort with code.",
-  experienceTeaser:
-    "Software developer intern at ZootechX. Before that, web development and SEO at Bloom Agency and MERN stack at Testriq.",
-  beyond:
-    "Beyond the web: machine learning, computer vision and SEO, from phishing detection to gesture recognition.",
   statement:
     "I'm an Information Technology undergraduate who builds automation that ships. I combine full-stack development on the MERN stack with hands-on SEO and Python and Node.js content pipelines, plus a working foundation in machine learning.",
   offline:
@@ -274,17 +268,18 @@ export const stack = [
 
 export const contact = {
   lead: "Have a website, CRM or a manual process you'd like automated? I'd love to hear about it.",
-  // What the letter is about. `value` is the subject line Raj receives; `stamp` and `tint` dress
-  // the envelope's stamp in a shade of the site's palette. The last one is the default stamp.
+  // What the letter is about: the button's text, which is also the subject line Raj receives.
+  // `stamp` and `tint` dress the envelope's stamp. Until one is picked it says Hello.
   topics: [
-    { value: "A website", label: "a website", stamp: "Website", tint: "#cdbb9a" },
-    { value: "An app", label: "an app", stamp: "App", tint: "#b9a064" },
-    { value: "A CRM", label: "a CRM", stamp: "CRM", tint: "#9aa3b8" },
-    { value: "An automation", label: "an automation", stamp: "Automation", tint: "#dccdb3" },
-    { value: "Just saying hello", label: "just saying hello", stamp: "Hello", tint: "#e8dcc8" },
+    { value: "A website", stamp: "Website", tint: "#cdbb9a" },
+    { value: "An app", stamp: "App", tint: "#b9a064" },
+    { value: "A CRM", stamp: "CRM", tint: "#9aa3b8" },
+    { value: "An automation", stamp: "Automation", tint: "#dccdb3" },
+    { value: "Just saying hello", stamp: "Hello", tint: "#e8dcc8" },
+    { value: "Something else", stamp: "Idea", tint: "#c9b48a" },
   ],
 };
 
 export const credits = [
-  { label: "Workstation and 3D photography: Unsplash", href: "https://unsplash.com" },
+  { label: "Workstation photography: Unsplash", href: "https://unsplash.com" },
 ];

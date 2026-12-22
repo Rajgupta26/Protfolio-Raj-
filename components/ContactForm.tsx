@@ -36,7 +36,7 @@ function Letter({ onAnother }: { onAnother: () => void }) {
   };
   const err = (k: ContactField) => (edited[k] ? undefined : state.errors?.[k]);
   const allFixed = !!state.errors && Object.keys(state.errors).every((k) => edited[k as ContactField]);
-  const stamp = contact.topics.find((t) => t.value === topic) ?? contact.topics[contact.topics.length - 1];
+  const stamp = contact.topics.find((t) => t.value === topic) ?? contact.topics.find((t) => t.stamp === "Hello")!;
 
   // Submitted by hand rather than through the form's action alone, because React clears a form
   // after its action runs, which would drop the chosen topic when a send fails.
@@ -162,7 +162,7 @@ function Letter({ onAnother }: { onAnother: () => void }) {
                         checked={topic === t.value}
                         onChange={() => setTopic(t.value)}
                       />
-                      <span>{t.label}</span>
+                      <span>{t.value}</span>
                     </label>
                   ))}
                 </span>
@@ -240,7 +240,7 @@ function Letter({ onAnother }: { onAnother: () => void }) {
               <span className="font-script block text-[2.9em] leading-[1.1]">{person.name}</span>
               <span className="block">{person.city}</span>
             </div>
-            <div className="stamp" key={stamp.label}>
+            <div className="stamp" key={stamp.stamp}>
               <div className="stamp-face" style={{ background: stamp.tint }}>
                 <Image src={person.portrait} alt="" width={160} height={174} className="stamp-photo" />
                 <span className="display stamp-word">{stamp.stamp}</span>

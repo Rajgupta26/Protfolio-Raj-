@@ -3,8 +3,14 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 
+declare global {
+  interface Window {
+    __page?: () => void;
+    __hydrated?: boolean;
+  }
+}
+
 // Rendered last on the page, so its effect runs after everything above has hydrated.
-// - [data-reveal] elements get data-inview when they scroll in (CSS does the animation).
 // - [data-speed] elements drift vertically against the scroll (transform).
 // - Hero layers spread apart as the hero scrolls away; the Workstation word slides (translate,
 //   which leaves each element's own CSS transform alone).
@@ -13,20 +19,12 @@ export function Motion() {
     const root = document.documentElement;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          e.target.setAttribute("data-inview", "");
-          io.unobserve(e.target);
-        }
-      },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.01 },
-    );
-    document.querySelectorAll("[data-reveal]:not([data-inview])").forEach((el) => io.observe(el));
-    root.classList.add("motion-ready");
+    // Reveals and clips are started by the page script in app/layout.tsx; this picks up anything
+    // rendered since, after a client-side navigation.
+    window.__page?.();
+    window.__hydrated = true;
 
-    if (reduce) return () => io.disconnect();
+    if (reduce) return;
 
     const lenis = new Lenis({ autoRaf: true, lerp: 0.11 });
     // Hold scrolling while the signature splash is up.
@@ -112,7 +110,6 @@ export function Motion() {
     }
 
     return () => {
-      io.disconnect();
       document.removeEventListener("click", onClick);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("splash:done", onSplashDone);

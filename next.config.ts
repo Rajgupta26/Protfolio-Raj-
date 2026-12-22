@@ -7,8 +7,7 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   images: {
-    // 90 is used for the hero portrait only; everything else stays at the default 75.
-    qualities: [75, 90],
+    qualities: [75],
   },
   partialPrefetching: true,
   turbopack: {
