@@ -12,28 +12,40 @@ export function Clip({ src, poster, label, className = "block h-auto w-full" }: 
     const v = video.current;
     if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const phone = window.matchMedia("(max-width: 767px)").matches;
+    let inView = false;
+    // Both observers can fire in either order, and giving a video its file cancels a play() that
+    // came first. So whoever needs the file attaches it, and it is attached only once.
+    const attach = () => {
+      if (!v.getAttribute("src")) v.src = phone ? src.replace(/\.mp4$/, "-m.mp4") : src;
+    };
+    const resume = () => {
+      if (inView && v.paused) v.play().catch(() => {});
+    };
     const load = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return;
         load.disconnect();
-        v.src = phone ? src.replace(/\.mp4$/, "-m.mp4") : src;
+        attach();
       },
       { rootMargin: "700px 0px" },
     );
     const play = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          if (v.currentTime) v.currentTime = 0;
-          v.play().catch(() => {});
-        } else v.pause();
+      (entries) => {
+        inView = entries[entries.length - 1].isIntersecting;
+        if (!inView) return v.pause();
+        attach();
+        if (v.currentTime) v.currentTime = 0;
+        resume();
       },
       { threshold: 0.3 },
     );
     load.observe(v);
     play.observe(v);
+    v.addEventListener("canplay", resume);
     return () => {
       load.disconnect();
       play.disconnect();
+      v.removeEventListener("canplay", resume);
     };
   }, [src]);
 
