@@ -175,7 +175,6 @@ function Letter({ onAnother }: { onAnother: () => void }) {
                     name="message"
                     required
                     rows={4}
-                    data-lenis-prevent
                     value={values.message}
                     onChange={set("message")}
                     aria-invalid={!!err("message")}

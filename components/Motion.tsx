@@ -26,7 +26,13 @@ export function Motion() {
 
     if (reduce) return;
 
-    const lenis = new Lenis({ autoRaf: true, lerp: 0.11 });
+    const lenis = new Lenis({
+      autoRaf: true,
+      lerp: 0.11,
+      // The letter's message box scrolls itself only when a long message overflows it; otherwise
+      // the wheel moves the page as it does everywhere else.
+      prevent: (node) => node instanceof HTMLTextAreaElement && node.scrollHeight > node.clientHeight + 8,
+    });
     // Hold scrolling while the signature splash is up.
     const onSplashDone = () => lenis.start();
     if (root.classList.contains("is-splash")) {
