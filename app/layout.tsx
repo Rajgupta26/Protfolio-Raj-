@@ -1,0 +1,90 @@
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import { Style_Script } from "next/font/google";
+import { SoundToggle } from "@/components/SoundToggle";
+import "./globals.css";
+
+// Headings: Anton, condensed to 62% width with fontTools (see public/fonts/Anton-OFL.txt).
+const antonCond = localFont({
+  src: "./fonts/AntonCondensedAS.woff2",
+  variable: "--font-anton-cond",
+  display: "swap",
+});
+
+// Everything else: Switzer (Fontshare, free for commercial use), as on manogii.vercel.app.
+const switzer = localFont({
+  src: [
+    { path: "./fonts/Switzer-400.woff2", weight: "400" },
+    { path: "./fonts/Switzer-500.woff2", weight: "500" },
+    { path: "./fonts/Switzer-600.woff2", weight: "600" },
+  ],
+  variable: "--font-switzer",
+  display: "swap",
+});
+
+const styleScript = Style_Script({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-style-script",
+});
+
+// Vercel sets this to the production domain (including a custom one) at build time.
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:3000";
+
+export const metadata: Metadata = {
+  title: "Raj Gupta — Full-Stack Developer",
+  description:
+    "Full-stack developer in Mumbai and software developer intern at ZootechX, building websites, CRMs and automation that ships.",
+  metadataBase: new URL(siteUrl),
+  openGraph: {
+    title: "Raj Gupta — Full-Stack Developer",
+    description: "Building websites, CRMs and automation that ships.",
+    url: "/",
+    type: "website",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#eae7dc",
+};
+
+// 1. Hides reveal targets only when scripts run; falls back to visible if the motion layer
+//    never reports ready.
+// 2. The signature splash, on every load of the homepage (not with a #hash, not for reduced
+//    motion). The writing runs in CSS; when the underline's animation ends, the splash holds for
+//    a beat and opens by itself. Any key, click, wheel or touch finishes the writing early. The
+//    exit flies the signature onto the header logo via CSS variables on <html> (React's markup
+//    is never touched).
+const motionFlag = `(function(){var d=document.documentElement;d.classList.add('js-motion');setTimeout(function(){if(!d.classList.contains('motion-ready'))d.classList.remove('js-motion')},4500);
+var show=false;try{show=location.pathname==='/'&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+if(!show)return;d.classList.add('is-splash');var state=0,t1;
+function open(hold){if(state)return;state=1;clearTimeout(t1);removeEventListener('animationend',onEnd,true);setTimeout(exit,hold)}
+function done(){d.classList.remove('is-splash','is-splash-exit','is-splash-skip');window.dispatchEvent(new Event('splash:done'))}
+function exit(){
+var svg=document.querySelector('.splash-sig'),logo=document.querySelector('[data-logo]');
+if(svg&&logo){var r=svg.getBoundingClientRect(),h=logo.getBoundingClientRect(),f=parseFloat(getComputedStyle(logo).fontSize)/480,vb=svg.viewBox.baseVal,k=f*vb.width/r.width;
+d.style.setProperty('--sig-x',(h.left+f*vb.x-r.left)+'px');d.style.setProperty('--sig-y',(h.top+f*vb.y-r.top)+'px');d.style.setProperty('--sig-k',k)}
+d.classList.add('is-splash-exit');setTimeout(done,880)}
+function onEnd(e){var t=e.target;if(t&&t.classList&&t.classList.contains('sig-underline'))open(450)}
+addEventListener('animationend',onEnd,true);t1=setTimeout(function(){open(0)},6000);
+['wheel','touchstart','keydown','pointerdown'].forEach(function(n){addEventListener(n,function(){if(state===0){d.classList.add('is-splash-skip');open(200)}},{passive:true})})})();`;
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${antonCond.variable} ${switzer.variable} ${styleScript.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: motionFlag }} />
+      </head>
+      <body>
+        {children}
+        <SoundToggle />
+      </body>
+    </html>
+  );
+}
