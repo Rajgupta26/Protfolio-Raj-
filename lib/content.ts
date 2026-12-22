@@ -281,5 +281,5 @@ export const contact = {
 };
 
 export const credits = [
-  { label: "Workstation photography: Unsplash", href: "https://unsplash.com" },
+  { label: "Photography: Unsplash", href: "https://unsplash.com" },
 ];

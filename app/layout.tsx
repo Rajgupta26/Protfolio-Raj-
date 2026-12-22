@@ -63,6 +63,13 @@ const motionFlag = `(function(){var d=document.documentElement;d.classList.add('
 // published): reload once.
 addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT'&&/_next/.test(t.src)){try{if(!sessionStorage.getItem('retry')){sessionStorage.setItem('retry','1');location.reload()}}catch(x){}}},true);
 addEventListener('load',function(){setTimeout(function(){try{if(window.__hydrated)sessionStorage.removeItem('retry')}catch(x){}},3000)});
+// A refresh always opens at the top. The browser puts the old scroll position back shortly after
+// this runs (setting history.scrollRestoration here is already too late), so until the visitor
+// scrolls or taps, or the page has settled, any such jump is undone. A #section left in the
+// address by the menu is dropped. Shared #section links and the back button work as usual.
+try{var nav=performance.getEntriesByType('navigation')[0];if(nav&&nav.type==='reload'){if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+var acts=['wheel','touchstart','keydown','pointerdown'],top=function(){if(scrollY>0)scrollTo(0,0)},stop=function(){removeEventListener('scroll',top);acts.forEach(function(n){removeEventListener(n,stop)})};
+addEventListener('scroll',top);acts.forEach(function(n){addEventListener(n,stop,{passive:true})});addEventListener('load',function(){setTimeout(stop,2000)})}}catch(e){}
 var show=false;try{show=location.pathname==='/'&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
 if(!show)return;d.classList.add('is-splash');var state=0,t1;
 function open(hold){if(state)return;state=1;clearTimeout(t1);removeEventListener('animationend',onEnd,true);setTimeout(exit,hold)}
