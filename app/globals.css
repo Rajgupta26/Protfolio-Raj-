@@ -1043,6 +1043,15 @@ html.is-splash [data-logo] {
 }
 
 @layer components {
+  .footer-body {
+    padding-bottom: 28px;
+  }
+  /* Only when the floating sound button is there: room for it under the copyright line. */
+  @media (min-width: 768px) {
+    body:has(.sound-toggle) .footer-body {
+      padding-bottom: 84px;
+    }
+  }
   footer :focus-visible {
     outline-color: var(--paper);
   }

@@ -55,7 +55,7 @@ export function Footer() {
   return (
     <footer className="bg-navy text-paper">
       <div className="container-x">
-        <div className="cq pb-28 pt-[clamp(64px,8vw,130px)]">
+        <div className="footer-body cq pt-[clamp(64px,8vw,130px)]">
           <p className="display whitespace-nowrap text-[18.8cqw]" data-reveal="words">
             <Words text="Let's make it official" />
           </p>
@@ -101,7 +101,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* The bottom padding keeps this row clear of the floating sound button. */}
           <div className="mt-10 flex flex-col gap-3 border-t border-paper/20 pt-6 text-[12px] text-paper/70 md:flex-row md:justify-between">
             <p>© 2026 {person.name}</p>
             <p className="flex flex-wrap gap-x-5 gap-y-1">
