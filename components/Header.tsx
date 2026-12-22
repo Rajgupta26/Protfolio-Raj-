@@ -66,9 +66,7 @@ export function Header() {
 
         <nav
           aria-label="Primary"
-          className={`hidden items-center gap-[clamp(28px,3.4vw,56px)] rounded-full px-[clamp(28px,3vw,48px)] py-4 transition-colors duration-500 md:flex ${
-            scrolled ? "bg-sand" : "bg-paper"
-          }`}
+          className="hidden items-center gap-[clamp(28px,3.4vw,56px)] rounded-full bg-sand px-[clamp(28px,3vw,48px)] py-4 lg:flex"
         >
           {nav.map((n) => (
             <SiteLink
@@ -87,13 +85,13 @@ export function Header() {
             href={person.resume}
             target="_blank"
             rel="noopener"
-            className="pill hidden md:inline-flex"
+            className="pill hidden lg:inline-flex"
           >
             Resume <Arrow />
           </a>
           <button
             type="button"
-            className="caps inline-flex h-11 items-center rounded-full border border-ink px-5 text-[13px] md:hidden"
+            className="caps inline-flex h-11 items-center rounded-full border border-ink px-5 text-[13px] lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen((v) => !v)}
@@ -106,7 +104,7 @@ export function Header() {
       {open ? (
         <div
           id="mobile-menu"
-          className="h-[calc(100svh-var(--header-h))] overflow-y-auto bg-paper px-[calc(var(--gutter)+14px)] pb-10 pt-4 md:hidden"
+          className="h-[calc(100svh-var(--header-h))] overflow-y-auto bg-paper px-[calc(var(--gutter)+14px)] pb-10 pt-4 lg:hidden"
         >
           <ul className="border-t border-line">
             {nav.map((n) => (
@@ -114,7 +112,7 @@ export function Header() {
                 <SiteLink
                   href={n.href}
                   onClick={() => setOpen(false)}
-                  className="display block py-4 text-[17vw] text-green"
+                  className="display block py-4 text-[min(17vw,120px)] text-navy"
                 >
                   {n.label}
                 </SiteLink>

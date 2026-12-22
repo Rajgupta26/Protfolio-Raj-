@@ -28,9 +28,14 @@ function Letter({ onAnother }: { onAnother: () => void }) {
   const sheet = useRef<HTMLFormElement>(null);
   const thanks = useRef<HTMLDivElement>(null);
 
-  const set = (k: keyof typeof values) => (e: { target: { value: string } }) =>
+  // Fields changed since the last send: their error goes away as soon as someone edits them.
+  const [edited, setEdited] = useState<Partial<Record<ContactField, boolean>>>({});
+  const set = (k: keyof typeof values) => (e: { target: { value: string } }) => {
     setValues((v) => ({ ...v, [k]: e.target.value }));
-  const err = (k: ContactField) => state.errors?.[k];
+    setEdited((d) => ({ ...d, [k]: true }));
+  };
+  const err = (k: ContactField) => (edited[k] ? undefined : state.errors?.[k]);
+  const allFixed = !!state.errors && Object.keys(state.errors).every((k) => edited[k as ContactField]);
   const stamp = contact.topics.find((t) => t.value === topic) ?? contact.topics[contact.topics.length - 1];
 
   // Submitted by hand rather than through the form's action alone, because React clears a form
@@ -38,6 +43,7 @@ function Letter({ onAnother }: { onAnother: () => void }) {
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
+    setEdited({});
     startTransition(() => action(data));
   };
 
@@ -91,7 +97,7 @@ function Letter({ onAnother }: { onAnother: () => void }) {
       <div role="status" className="desk-status">
         {delivered ? (
           <div ref={thanks} className="desk-thanks">
-            <p className="display text-[clamp(72px,11cqw,190px)] text-green">Letter sent</p>
+            <p className="display text-[clamp(72px,11cqw,190px)] text-navy">Letter sent</p>
             <p className="max-w-[40ch] text-[17px] leading-relaxed text-ink/80">{state.message}</p>
             <button type="button" onClick={onAnother} className="pill">
               Write another <Arrow />
@@ -123,7 +129,7 @@ function Letter({ onAnother }: { onAnother: () => void }) {
                 </label>
               </div>
 
-              <p className="font-script text-[clamp(44px,5cqw,76px)] leading-none text-green">Dear {person.firstName},</p>
+              <p className="font-script text-[clamp(44px,5cqw,76px)] leading-none text-navy">Dear {person.firstName},</p>
 
               <div className="sheet-line mt-7">
                 <label>
@@ -212,13 +218,13 @@ function Letter({ onAnother }: { onAnother: () => void }) {
                     {values.name || "your name"}
                   </span>
                 </p>
-                <button type="submit" disabled={pending} className="pill bg-ink text-paper hover:bg-green disabled:opacity-60">
+                <button type="submit" disabled={pending} className="pill bg-ink text-paper hover:bg-navy-deep disabled:opacity-60">
                   {pending ? "Sending…" : "Send the letter"} <Arrow />
                 </button>
               </div>
 
               <p aria-live="polite" className="text-[15px] text-[#a8401f] [&:not(:empty)]:mt-5">
-                {state.status === "error" ? state.message : ""}
+                {state.status === "error" && !allFixed ? state.message : ""}
               </p>
             </div>
           </form>

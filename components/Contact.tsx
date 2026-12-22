@@ -15,15 +15,15 @@ export function Contact() {
             pushed right with the round button tucked in front of it. */}
         <div className="grid items-center gap-x-[3cqw] gap-y-5 md:grid-cols-[12cqw_auto_1fr]">
           <span className="hidden md:block" />
-          <p className="display text-[clamp(64px,10cqw,190px)] text-green" data-reveal="words" aria-hidden="true">
+          <p className="display text-[clamp(64px,10cqw,190px)] text-navy" data-reveal="words" aria-hidden="true">
             <Words text="Have an idea?" />
           </p>
-          <p className="caps max-w-[34ch] text-[13px] md:text-[clamp(12px,1.02cqw,15px)]" data-reveal="up">
+          <p className="caps hidden max-w-[34ch] md:block md:text-[clamp(12px,1.02cqw,15px)]" data-reveal="up">
             {contact.lead}
           </p>
         </div>
 
-        <div className="mt-6 flex flex-col-reverse items-start gap-6 md:mt-[1.2cqw] md:flex-row md:items-center md:gap-[2.2cqw] md:pl-[27cqw]">
+        <div className="mt-3 flex flex-col-reverse items-start gap-6 md:mt-[1.2cqw] md:flex-row md:items-center md:gap-[2.2cqw] md:pl-[27cqw]">
           <a
             href="#contact-form"
             data-reveal="up"
@@ -35,7 +35,10 @@ export function Contact() {
               a letter <Arrow />
             </span>
           </a>
-          <p className="display text-[clamp(64px,10cqw,190px)] text-green" data-reveal="words" aria-hidden="true">
+          <p className="caps max-w-[34ch] text-[13px] md:hidden" data-reveal="up">
+            {contact.lead}
+          </p>
+          <p className="display text-[clamp(64px,10cqw,190px)] text-navy" data-reveal="words" aria-hidden="true">
             <Words text="Tell me about it" start={3} />
           </p>
         </div>
@@ -50,7 +53,7 @@ export function Contact() {
 
 export function Footer() {
   return (
-    <footer className="bg-green-deep text-sand">
+    <footer className="bg-navy text-paper">
       <div className="container-x">
         <div className="cq pb-28 pt-[clamp(64px,8vw,130px)]">
           <p className="display whitespace-nowrap text-[18.8cqw]" data-reveal="words">
@@ -62,7 +65,7 @@ export function Footer() {
           </div>
 
           <div className="mt-[clamp(56px,6cqw,100px)] flex flex-col gap-x-16 gap-y-10 md:flex-row md:justify-between">
-            <ul className="caps flex flex-wrap gap-x-8 gap-y-3 text-[13px]">
+            <ul className="caps footer-links flex flex-wrap gap-x-8 gap-y-3 text-[13px]">
               {nav.map((n) => (
                 <li key={n.href}>
                   <SiteLink href={n.href} className="nav-link">
@@ -76,7 +79,7 @@ export function Footer() {
                 </a>
               </li>
             </ul>
-            <ul className="caps flex flex-wrap gap-x-8 gap-y-3 text-[13px] md:justify-end">
+            <ul className="caps footer-links flex flex-wrap gap-x-8 gap-y-3 text-[13px] md:justify-end">
               {socials.map((s) => (
                 <li key={s.label}>
                   <a href={s.href} target={s.href.startsWith("http") ? "_blank" : undefined} rel="noopener" className="nav-link">
@@ -84,7 +87,7 @@ export function Footer() {
                   </a>
                 </li>
               ))}
-              <li className="flex flex-wrap gap-x-3">
+              <li className="flex flex-wrap items-baseline gap-x-3">
                 <a href={person.phone.href} className="nav-link">
                   {person.phone.label}
                 </a>
@@ -94,11 +97,11 @@ export function Footer() {
           </div>
 
           {/* The bottom padding keeps this row clear of the floating sound button. */}
-          <div className="mt-10 flex flex-col gap-3 border-t border-sand/20 pt-6 text-[12px] text-sand/70 md:flex-row md:justify-between">
+          <div className="mt-10 flex flex-col gap-3 border-t border-paper/20 pt-6 text-[12px] text-paper/70 md:flex-row md:justify-between">
             <p>© 2026 {person.name}</p>
             <p className="flex flex-wrap gap-x-5 gap-y-1">
               {credits.map((c) => (
-                <a key={c.href} href={c.href} target="_blank" rel="noopener" className="hover:text-sand">
+                <a key={c.href} href={c.href} target="_blank" rel="noopener" className="hover:text-paper">
                   {c.label}
                 </a>
               ))}

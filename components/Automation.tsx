@@ -12,8 +12,8 @@ export function Automation() {
       <div className="cq">
         <div className="grid gap-y-10 border-t border-ink pt-[clamp(56px,7cqw,120px)] md:grid-cols-[57.7fr_27.5fr] md:gap-x-[7.3cqw]">
           <div>
-            <p className="caps text-[12px] text-green" data-reveal="up">{automation.eyebrow}</p>
-            <h2 className="display mt-3 text-[clamp(64px,9cqw,170px)] text-green" data-reveal="words">
+            <p className="caps text-[12px] text-navy" data-reveal="up">{automation.eyebrow}</p>
+            <h2 className="display mt-3 text-[clamp(64px,9cqw,170px)] text-navy" data-reveal="words">
               <Words text={automation.title} />
             </h2>
           </div>
@@ -23,9 +23,9 @@ export function Automation() {
         </div>
 
         <div className="mt-[clamp(40px,5cqw,80px)]" data-reveal="curtain">
-          <div className="curtain relative aspect-[4/3.4] overflow-hidden bg-[#7f9fd0] md:aspect-[2/1]">
+          <div className="curtain relative aspect-[4/3.4] overflow-hidden bg-[#1f2a44] md:aspect-[2/1]">
             <div className="absolute left-[7%] top-[12%] w-[150%] md:left-[9%] md:top-[11%] md:w-[82%]" data-speed="-0.05">
-              <div className="overflow-hidden rounded-[8px] bg-white shadow-[0_34px_60px_-24px_rgba(8,22,18,.55)] ring-1 ring-black/10">
+              <div className="overflow-hidden rounded-[8px] bg-white shadow-[0_34px_60px_-24px_rgba(20,28,48,.55)] ring-1 ring-black/10">
                 <Image
                   src={automation.shot}
                   alt={automation.shotAlt}

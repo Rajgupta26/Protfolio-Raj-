@@ -5,7 +5,7 @@ import type { Day, GitHubSummary } from "@/lib/github";
 
 // GitHub's contribution calendar in the site's colours. Hovering a day updates the readout
 // line above the graph instead of floating a tooltip.
-const LEVELS = ["#e6e2d6", "#bcd6ca", "#7fb3a0", "#3a8b72", "#0a6150"];
+const LEVELS = ["#dccdb3", "#b3b1b2", "#838a9b", "#515b75", "#1f2a44"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 const fmt = (date: string) => {

@@ -19,7 +19,7 @@ export default async function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#ffffff",
+          background: "#dccdb3",
           padding: 22,
         }}
       >
@@ -29,7 +29,7 @@ export default async function Image() {
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
-            background: "#eae7dc",
+            background: "#e8dcc8",
             padding: "44px 56px 40px",
             fontFamily: "Display",
             textTransform: "uppercase",
@@ -44,20 +44,20 @@ export default async function Image() {
             height={587}
             style={{ position: "absolute", right: 40, top: 36 }}
           />
-          <div style={{ display: "flex", fontSize: 54, color: "#0e1311", lineHeight: 1 }}>
+          <div style={{ display: "flex", alignItems: "center", fontSize: 54, color: "#1f2a44", lineHeight: 1 }}>
             Hi there, I’m Raj
+            <svg width="62" height="51" viewBox="0 0 200 164" style={{ marginLeft: 22 }}>
+              <g fill="none" stroke="#1f2a44" strokeWidth="21" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M58 36 14 82l44 46" />
+                <path d="M118 12 84 152" />
+                <path d="M142 36l44 46-44 46" />
+              </g>
+            </svg>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", color: "#0a6150", lineHeight: 0.86 }}>
-            <div style={{ display: "flex", fontSize: 232 }}>Full stack</div>
-            <div style={{ display: "flex", alignItems: "center", fontSize: 232 }}>
+          <div style={{ display: "flex", flexDirection: "column", color: "#1f2a44", lineHeight: 0.86 }}>
+            <div style={{ display: "flex", fontSize: 204 }}>Full stack</div>
+            <div style={{ display: "flex", alignItems: "center", marginTop: 16, fontSize: 204 }}>
               Developer
-              <svg width="190" height="156" viewBox="0 0 200 164" style={{ marginLeft: 36 }}>
-                <g fill="none" stroke="#0a6150" strokeWidth="21" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M58 36 14 82l44 46" />
-                  <path d="M118 12 84 152" />
-                  <path d="M142 36l44 46-44 46" />
-                </g>
-              </svg>
             </div>
           </div>
         </div>

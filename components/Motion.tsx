@@ -63,6 +63,10 @@ export function Motion() {
     };
     document.addEventListener("click", onClick);
 
+    // Phones scroll on their own thread, so anything moved by script on scroll trails behind the
+    // finger and shakes. They keep the reveals and clips, but not the scroll-linked drift.
+    const drift = !window.matchMedia("(max-width: 767px), (pointer: coarse)").matches;
+
     const speedEls = Array.from(document.querySelectorAll<HTMLElement>("[data-speed]"));
     const hero = document.querySelector<HTMLElement>("[data-hero]");
     const heroX = Array.from(document.querySelectorAll<HTMLElement>("[data-hero-x]"));
@@ -101,9 +105,11 @@ export function Motion() {
       vh = window.innerHeight;
       update();
     };
-    lenis.on("scroll", update);
-    window.addEventListener("resize", onResize);
-    update();
+    if (drift) {
+      lenis.on("scroll", update);
+      window.addEventListener("resize", onResize);
+      update();
+    }
 
     return () => {
       io.disconnect();

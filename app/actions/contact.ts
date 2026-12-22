@@ -59,15 +59,15 @@ export async function sendMessage(_prev: ContactState, form: FormData): Promise<
       auth: { user, pass },
     });
     const html = `
-      <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;color:#0e1311">
+      <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;color:#1f2a44">
         <h2 style="margin:0 0 16px;font-size:20px">New message from your portfolio</h2>
         <p style="margin:0 0 4px"><strong>Name:</strong> ${escapeHtml(name)}</p>
         <p style="margin:0 0 4px"><strong>Email:</strong> ${escapeHtml(email)}</p>
         <p style="margin:0 0 16px"><strong>Subject:</strong> ${escapeHtml(subject || "(none)")}</p>
-        <div style="padding:16px;background:#eae7dc;border-left:4px solid #0a6150;line-height:1.6">
+        <div style="padding:16px;background:#e8dcc8;border-left:4px solid #1f2a44;line-height:1.6">
           ${escapeHtml(message).replace(/\n/g, "<br>")}
         </div>
-        <p style="margin-top:16px;font-size:12px;color:#6b6f6d">Reply to this email to answer ${escapeHtml(name)} directly.</p>
+        <p style="margin-top:16px;font-size:12px;color:#4b556b">Reply to this email to answer ${escapeHtml(name)} directly.</p>
       </div>`;
     await transporter.sendMail({
       from: { name: `${person.firstName}'s portfolio`, address: user },

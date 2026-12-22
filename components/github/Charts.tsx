@@ -1,8 +1,8 @@
 import type { Day } from "@/lib/github";
 
 // Small, data-true charts for the "best moments" records. Plain SVG, server-rendered.
-const GREEN = "var(--green)";
-const MUTED = "#d9d4c4";
+const NAVY = "var(--navy)";
+const MUTED = "#c6b697";
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -15,7 +15,7 @@ export function StreakStrip({ counts }: { counts: number[] }) {
     <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" className="h-20 w-full" aria-hidden="true">
       {counts.map((c, i) => {
         const bh = Math.max(2, (c / max) * (h - 4));
-        return <rect key={i} x={i * step} y={h - bh} width={Math.max(1, step - 0.6)} height={bh} fill={GREEN} opacity={0.35 + 0.65 * (c / max)} />;
+        return <rect key={i} x={i * step} y={h - bh} width={Math.max(1, step - 0.6)} height={bh} fill={NAVY} opacity={0.35 + 0.65 * (c / max)} />;
       })}
     </svg>
   );
@@ -31,9 +31,9 @@ export function BestWeek({ week, best }: { week: Day[]; best: string }) {
           <div key={d.date} className="flex flex-1 flex-col items-center gap-1.5">
             <div
               className="w-full"
-              style={{ height: `${Math.max(4, (d.count / max) * 60)}px`, background: d.date === best ? GREEN : MUTED }}
+              style={{ height: `${Math.max(4, (d.count / max) * 60)}px`, background: d.date === best ? NAVY : MUTED }}
             />
-            <span className={`caps text-[9px] leading-none ${d.date === best ? "text-green" : "text-mute"}`}>{DAYS[dow]}</span>
+            <span className={`caps text-[9px] leading-none ${d.date === best ? "text-navy" : "text-mute"}`}>{DAYS[dow]}</span>
           </div>
         );
       })}
@@ -50,7 +50,7 @@ export function MonthBars({ months, busiest }: { months: { key: string; total: n
           <div
             key={m.key}
             className="flex-1"
-            style={{ height: `${Math.max(3, (m.total / max) * 62)}px`, background: m.key === busiest ? GREEN : MUTED }}
+            style={{ height: `${Math.max(3, (m.total / max) * 62)}px`, background: m.key === busiest ? NAVY : MUTED }}
           />
         ))}
       </div>

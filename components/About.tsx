@@ -22,7 +22,7 @@ function Render({ src, ratio, box, speed, delay = 0 }: { src: string; ratio: str
     <div className="collage-item" style={at(box)}>
       <div data-speed={speed}>
         <div data-reveal="curtain" style={{ "--d": `${delay}ms` } as CSSProperties}>
-          <div className="curtain relative overflow-hidden bg-[#f1f1ef]" style={{ aspectRatio: ratio }}>
+          <div className="curtain photo relative overflow-hidden bg-[#dccdb3]" style={{ "--ratio": ratio } as CSSProperties}>
             <Image src={src} alt="" fill sizes="(max-width: 767px) 50vw, 26vw" className="object-cover" />
           </div>
         </div>
@@ -38,19 +38,19 @@ export function About() {
         <div className="collage">
           <h2 className="sr-only">Passionate about development</h2>
 
-          <p className="collage-item display text-green collage-h" style={at({ left: 16.4, top: 0, o: 1, span: true })} data-reveal="words" aria-hidden="true">
+          <p className="collage-item display text-navy collage-h" style={at({ left: 16.4, top: 0, o: 1, span: true })} data-reveal="words" aria-hidden="true">
             <Words text="Passionate" />
           </p>
 
-          <Render src="/img/cube-glass.webp" ratio="1.49" box={{ left: 54, top: 0.4, width: 18, o: 4 }} speed={0.04} />
+          <Render src="/img/cube-glass-navy.webp" ratio="1.49" box={{ left: 54, top: 0.4, width: 18, o: 4 }} speed={0.04} />
 
           <p className="collage-item caps collage-txt" style={at({ left: 76.4, top: 2.2, width: 20.6, o: 3, span: true })} data-reveal="up">
             {about.craft}
           </p>
 
-          <Render src="/img/cube-mint-crop.webp" ratio="0.86" box={{ left: 0, top: 19.8, width: 22.3, o: 5 }} speed={-0.06} delay={80} />
+          <Render src="/img/cube-crop-navy.webp" ratio="0.86" box={{ left: 0, top: 19.8, width: 22.3, o: 5 }} speed={-0.06} delay={80} />
 
-          <p className="collage-item display text-green collage-h" style={at({ left: 31.5, top: 12.9, o: 2, span: true })} data-reveal="words" aria-hidden="true">
+          <p className="collage-item display text-navy collage-h" style={at({ left: 31.5, top: 12.9, o: 2, span: true })} data-reveal="words" aria-hidden="true">
             <Words text="About development" start={1} />
           </p>
 
@@ -60,7 +60,7 @@ export function About() {
             <p className="caps collage-txt mt-3">{about.experienceTeaser}</p>
           </div>
 
-          <Render src="/img/cube-green.webp" ratio="1" box={{ left: 49, top: 27.2, width: 25.7, o: 7 }} speed={0.04} delay={140} />
+          <Render src="/img/cube-navy.webp" ratio="1" box={{ left: 49, top: 27.2, width: 25.7, o: 7 }} speed={0.04} delay={140} />
 
           <div className="collage-item" style={at({ left: 78.4, top: 33, width: 19, o: 8, span: true })} data-reveal="up">
             <p className="caps collage-txt">{about.beyond}</p>
@@ -91,7 +91,7 @@ export function Experience() {
     <section id="experience" className="container-x scroll-mt-[var(--header-h)] pb-[clamp(90px,10vw,170px)]">
       <div className="cq">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <h2 className="display text-[clamp(72px,12.4cqw,220px)] text-green" data-reveal="words">
+          <h2 className="display text-[clamp(72px,12.4cqw,220px)] text-navy" data-reveal="words">
             <Words text="Experience" />
           </h2>
           <p className="caps max-w-[30ch] text-[13px] md:mb-[1cqw] md:text-[clamp(12px,1.02cqw,15px)]" data-reveal="up">
@@ -104,7 +104,7 @@ export function Experience() {
         </div>
 
         <div className="mt-[clamp(72px,8cqw,140px)] flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <h2 className="display text-[clamp(56px,7.4cqw,132px)] text-green" data-reveal="words">
+          <h2 className="display text-[clamp(56px,7.4cqw,132px)] text-navy" data-reveal="words">
             <Words text="Education" />
           </h2>
           <p className="caps max-w-[30ch] text-[13px] md:mb-[0.6cqw] md:text-[clamp(12px,1.02cqw,15px)]" data-reveal="up">

@@ -46,7 +46,7 @@ export function Autographs() {
             </g>
           </svg>
         </div>
-        <p className="mt-4 max-w-[44ch] text-[15px] leading-relaxed text-sand/80">
+        <p className="mt-4 max-w-[44ch] text-[15px] leading-relaxed text-paper/80">
           {person.name}, full-stack developer in Mumbai and {person.now.role.toLowerCase()} at {person.now.org}
         </p>
       </div>
@@ -163,9 +163,9 @@ function Pad() {
           </button>
         ) : null}
       </div>
-      <p className="mt-4 text-[15px] leading-relaxed text-sand/80" aria-live="polite">
+      <p className="mt-4 text-[15px] leading-relaxed text-paper/80" aria-live="polite">
         {signed ? "Signed on both sides. Now " : "You, with a finger or a mouse. Then "}
-        <SiteLink href="/#contact-form" className="whitespace-nowrap text-sand underline decoration-sand/40 underline-offset-4 hover:decoration-sand">
+        <SiteLink href="/#contact-form" className="whitespace-nowrap text-paper underline decoration-paper/40 underline-offset-4 hover:decoration-paper">
           send me the details <Arrow />
         </SiteLink>
       </p>
@@ -183,5 +183,5 @@ const everySecond = (tick: () => void) => {
 // Raj's local time, so people know when calling makes sense. Empty until the page has loaded.
 export function MumbaiTime() {
   const time = useSyncExternalStore(everySecond, clock, () => "");
-  return <span className="text-sand/70">{time ? `${time} in Mumbai` : "\u00a0"}</span>;
+  return <span className="text-paper/70">{time ? `${time} in Mumbai` : "\u00a0"}</span>;
 }

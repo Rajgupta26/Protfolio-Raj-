@@ -2,31 +2,44 @@
 
 import { useEffect, useRef } from "react";
 
-// A silent, looping recording of a live site. It starts from the beginning when it scrolls into
-// view and pauses when it leaves; with reduced motion it stays on the poster.
+// A silent, looping recording of a live site. The file is only fetched when the clip is getting
+// close (phones get the lighter "-m" version), starts from the beginning when it scrolls into
+// view and pauses when it leaves. With reduced motion it stays on the poster.
 export function Clip({ src, poster, label, className = "block h-auto w-full" }: { src: string; poster: string; label: string; className?: string }) {
   const video = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     const v = video.current;
     if (!v || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const io = new IntersectionObserver(
+    const phone = window.matchMedia("(max-width: 767px)").matches;
+    const load = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        load.disconnect();
+        v.src = phone ? src.replace(/\.mp4$/, "-m.mp4") : src;
+      },
+      { rootMargin: "700px 0px" },
+    );
+    const play = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
-          v.currentTime = 0;
+          if (v.currentTime) v.currentTime = 0;
           v.play().catch(() => {});
         } else v.pause();
       },
-      { threshold: 0.2 },
+      { threshold: 0.3 },
     );
-    io.observe(v);
-    return () => io.disconnect();
-  }, []);
+    load.observe(v);
+    play.observe(v);
+    return () => {
+      load.disconnect();
+      play.disconnect();
+    };
+  }, [src]);
 
   return (
     <video
       ref={video}
-      src={src}
       poster={poster}
       aria-label={label}
       width={1160}
@@ -34,7 +47,7 @@ export function Clip({ src, poster, label, className = "block h-auto w-full" }: 
       muted
       loop
       playsInline
-      preload="metadata"
+      preload="auto"
       className={className}
     />
   );

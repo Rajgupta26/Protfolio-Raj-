@@ -26,7 +26,7 @@ export function Workstation() {
   return (
     <section id="workstation" className="px-[var(--gutter)] pb-[clamp(90px,10vw,170px)]">
       <div className="panel ws relative overflow-hidden">
-        <h2 className="ws-word display text-green" data-reveal="words" data-ws-x="1">
+        <h2 className="ws-word display text-navy" data-reveal="words" data-ws-x="1">
           <Words text="Workstation" />
         </h2>
 
@@ -34,7 +34,7 @@ export function Workstation() {
           <div key={p.src} className="ws-item ws-photo" style={pos(p.l, p.t, p.w)}>
             <div data-speed={p.speed}>
               <div data-reveal="curtain" style={{ "--d": `${i * 90}ms` } as CSSProperties}>
-                <div className="curtain relative overflow-hidden shadow-[0_24px_50px_-28px_rgba(8,22,18,.6)]" style={{ aspectRatio: p.ratio }}>
+                <div className="curtain photo relative overflow-hidden shadow-[0_24px_50px_-28px_rgba(20,28,48,.6)]" style={{ "--ratio": p.ratio } as CSSProperties}>
                   <Image src={p.src} alt={p.alt} fill sizes="(max-width: 767px) 45vw, 20vw" className="object-cover" />
                 </div>
               </div>

@@ -1,16 +1,19 @@
 @import "tailwindcss";
 
-/* Tokens sampled from the Dribbble reference (Sajon, "Developer Portfolio Landing Page"). */
+/* Raj's palette: Warm Beige #E8DCC8 for the page, Navy #1F2A44 for type and accents. The rest are
+   shades of those two (panels, letter paper, rules), plus the swatch's gold for small details. */
 :root {
-  --paper: #ffffff;
-  --sand: #eae7dc;
-  --sand-deep: #dcd8ca;
-  --green: #0a6150;
-  --green-deep: #06483b;
-  --ink: #0e1311;
-  --mute: #6b6f6d;
-  --line: #d8d4c7;
-  --gutter: clamp(12px, 1.4vw, 24px);
+  --paper: #e8dcc8;
+  --sand: #dccdb3;
+  --sand-deep: #cdbb9a;
+  --sheet: #f7f1e5;
+  --navy: #1f2a44;
+  --navy-deep: #141c30;
+  --gold: #b9a064;
+  --ink: #1f2a44;
+  --mute: #4b556b;
+  --line: #c6b697;
+  --gutter: clamp(16px, 1.4vw, 24px);
   --header-h: 88px;
 }
 
@@ -18,8 +21,9 @@
   --color-paper: var(--paper);
   --color-sand: var(--sand);
   --color-sand-deep: var(--sand-deep);
-  --color-green: var(--green);
-  --color-green-deep: var(--green-deep);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-gold: var(--gold);
   --color-ink: var(--ink);
   --color-mute: var(--mute);
   --color-line: var(--line);
@@ -33,6 +37,7 @@
     scroll-behavior: auto;
     scroll-padding-top: var(--header-h);
     -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
   }
   body {
     background: var(--paper);
@@ -44,11 +49,11 @@
     overflow-x: clip;
   }
   ::selection {
-    background: var(--green);
-    color: var(--sand);
+    background: var(--navy);
+    color: var(--paper);
   }
   :focus-visible {
-    outline: 2px solid var(--green);
+    outline: 2px solid var(--navy);
     outline-offset: 3px;
   }
 }
@@ -104,10 +109,13 @@
       background-color 0.35s ease,
       color 0.35s ease;
   }
-  .pill:hover {
-    transform: translateY(-3px);
-    background: var(--ink);
-    color: var(--paper);
+  /* Touch screens keep :hover stuck on after a tap, so hover styles need a real pointer. */
+  @media (hover: hover) {
+    .pill:hover {
+      transform: translateY(-3px);
+      background: var(--ink);
+      color: var(--paper);
+    }
   }
 
   .arrow-nudge {
@@ -137,6 +145,27 @@
   .nav-link[aria-current="true"]::after {
     transform: scaleX(1);
     transform-origin: left;
+  }
+
+  .photo {
+    aspect-ratio: var(--ratio);
+  }
+  @media (max-width: 767px) {
+    /* Square, so the two-column photo grids line up. */
+    .photo {
+      aspect-ratio: 1;
+    }
+    /* Comfortable to tap. */
+    .footer-links {
+      row-gap: 0;
+    }
+    .footer-links a {
+      display: inline-block;
+      padding-block: 10px;
+    }
+    .footer-links .nav-link::after {
+      bottom: 6px;
+    }
   }
 
   .hide-scrollbar {
@@ -178,23 +207,23 @@
   .hero-stack {
     left: calc(50% + 18 * var(--u));
   }
-  /* Sits over the navy blazer, where dark green alone loses contrast: a sand glow that is
-     invisible on the panel separates the letters from the cloth. */
+  /* Sits over the navy blazer, so the navy letters carry a beige edge: it disappears into the
+     page and outlines them on the cloth. */
   .hero-dev {
     position: absolute;
     bottom: calc(15 * var(--u));
     left: calc(50% - 39.2 * var(--u));
     font-size: calc(19 * var(--u) / 0.859);
     white-space: nowrap;
-    text-shadow:
-      0 0 0.03em rgb(234 231 220 / 0.65),
-      0 0 0.1em rgb(234 231 220 / 0.32);
+    -webkit-text-stroke: 0.05em var(--paper);
+    paint-order: stroke fill;
   }
   .hero-code {
     position: absolute;
     left: calc(50% + 20 * var(--u));
     bottom: calc(16 * var(--u));
     width: calc(18 * var(--u));
+    filter: drop-shadow(2px 0 var(--paper)) drop-shadow(-2px 0 var(--paper)) drop-shadow(0 2px var(--paper)) drop-shadow(0 -2px var(--paper));
   }
   /* The head's centre sits 49.1% across the photo (from Vision's face box); it is centred
      between the two words of line one. The photo ends below the panel's bottom edge. */
@@ -242,10 +271,14 @@
     .hero-stack {
       left: 46cqw;
     }
+    /* On phones the whole word lies on the blazer, so the two colours swap. */
     .hero-dev {
       left: 5cqw;
-      bottom: 7cqw;
+      /* Clear of the round sound button in the corner. */
+      bottom: max(7cqw, 72px);
       font-size: 36cqw;
+      color: var(--paper);
+      -webkit-text-stroke-color: var(--navy);
     }
     .hero-code {
       display: none;
@@ -336,6 +369,11 @@
   padding-bottom: 0.03em;
   margin-bottom: -0.03em;
 }
+/* Room for the outline on the hero's last word, which the clip would otherwise trim. */
+.hero-dev .mask {
+  padding: 0.05em;
+  margin: -0.05em;
+}
 .mask > .word {
   display: inline-block;
 }
@@ -372,7 +410,7 @@ html.js-motion .hero-portrait {
   animation: portraitIn 1.3s cubic-bezier(0.2, 0.7, 0.1, 1) 0.25s both;
 }
 html.js-motion .ribbon-path {
-  stroke-dasharray: 1 1;
+  stroke-dasharray: 1 2;
   animation: draw 2.2s cubic-bezier(0.6, 0, 0.2, 1) both;
   animation-delay: var(--d, 0.5s);
 }
@@ -381,8 +419,30 @@ html.js-motion .ribbon-path {
   transform-origin: 50% 60%;
 }
 
-[data-speed] {
-  will-change: transform;
+/* Lighter motion for phones and touch: large blocks fade and rise without the tilt (which also
+   pushed the page wider than the screen), and the hero's ribbon holds still once drawn, since
+   its endless drift redrew the whole portrait on every frame. */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 767px), (pointer: coarse) {
+  html.js-motion [data-reveal="up"][data-inview] {
+    animation: riseIn 0.6s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+    animation-delay: min(var(--d, 0ms), 160ms);
+  }
+  html.js-motion [data-reveal="curtain"] > .curtain {
+    transition-duration: 0.8s;
+  }
+  .ribbon-drift {
+    animation: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -405,7 +465,7 @@ html.js-motion .ribbon-path {
   .collage {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 28px 16px;
+    gap: 24px 16px;
     align-items: start;
   }
   .collage-item {
@@ -518,7 +578,7 @@ html.is-splash .splash {
 .splash-bg {
   position: absolute;
   inset: 0;
-  background: var(--sand);
+  background: var(--paper);
 }
 .splash-sig {
   position: absolute;
@@ -530,13 +590,15 @@ html.is-splash .splash {
   transform-origin: 0 0;
   overflow: visible;
 }
+/* The gap is longer than the stroke: with an equal gap Safari already shows a dot of ink at the
+   far end of each stroke before it is drawn. */
 .sig-stroke {
-  stroke-dasharray: 1 1;
+  stroke-dasharray: 1 2;
   stroke-dashoffset: 1;
   animation: sigDraw var(--sl) linear calc(var(--sd) + 0.25s) forwards;
 }
 .sig-underline {
-  stroke-dasharray: 1 1;
+  stroke-dasharray: 1 2;
   stroke-dashoffset: 1;
   animation: sigDraw 0.42s cubic-bezier(0.6, 0, 0.2, 1) calc(var(--sd) + 0.25s) forwards;
   transition: opacity 0.3s ease;
@@ -578,7 +640,13 @@ html.is-splash-exit .sig-underline {
   height: 100%;
   background: currentColor;
   transform-origin: bottom;
-  transform: scaleY(0.3);
+  transform: scaleY(0.45);
+}
+.sound-bars i:nth-child(2) {
+  transform: scaleY(1);
+}
+.sound-bars i:nth-child(3) {
+  transform: scaleY(0.65);
 }
 .sound-bars[data-playing] i {
   animation: soundBar 0.9s ease-in-out infinite alternate;
@@ -632,9 +700,12 @@ html.is-splash [data-logo] {
     background: var(--line);
   }
   .tl-fill {
-    height: 0;
+    bottom: 0;
+    transform: scaleY(0);
+    transform-origin: top;
+    will-change: transform;
     width: 2px;
-    background: var(--green);
+    background: var(--navy);
   }
   .tl-row {
     position: relative;
@@ -665,11 +736,11 @@ html.is-splash [data-logo] {
       box-shadow 0.4s ease;
   }
   .tl-node[data-on] {
-    border-color: var(--green);
-    background: var(--green);
+    border-color: var(--navy);
+    background: var(--navy);
   }
   .tl-node[data-current][data-on] {
-    box-shadow: 0 0 0 7px rgb(10 97 80 / 0.16);
+    box-shadow: 0 0 0 7px rgb(31 42 68 / 0.16);
   }
   .tl-node-year {
     top: 68px;
@@ -749,7 +820,7 @@ html.is-splash [data-logo] {
   .desk-link {
     color: var(--ink);
     text-decoration: underline;
-    text-decoration-color: rgb(14 19 17 / 0.3);
+    text-decoration-color: rgb(31 42 68 / 0.3);
     text-underline-offset: 4px;
   }
   .desk-link:hover {
@@ -772,10 +843,10 @@ html.is-splash [data-logo] {
     position: relative;
     z-index: 2;
     padding: 36px 22px 34px;
-    background: var(--paper);
+    background: var(--sheet);
     box-shadow:
-      0 1px 2px rgb(8 22 18 / 0.12),
-      0 34px 60px -34px rgb(8 22 18 / 0.45);
+      0 1px 2px rgb(20 28 48 / 0.12),
+      0 34px 60px -34px rgb(20 28 48 / 0.45);
     transform: rotate(-0.7deg);
     transform-origin: 0 0;
   }
@@ -797,10 +868,11 @@ html.is-splash [data-logo] {
     max-width: 100%;
     padding: 0 0.15em 0.05em;
     border: 0;
-    border-bottom: 2px solid rgb(14 19 17 / 0.22);
+    border-bottom: 2px solid rgb(31 42 68 / 0.22);
     border-radius: 0;
     background: transparent;
-    color: var(--green);
+    font-weight: 500;
+    color: var(--navy);
     outline: none;
     transition: border-color 0.3s ease;
   }
@@ -817,24 +889,25 @@ html.is-splash [data-logo] {
     border-radius: 0;
     resize: none;
     line-height: var(--rule);
-    color: var(--green);
-    background: repeating-linear-gradient(transparent 0 calc(var(--rule) - 2px), var(--rule-ink, rgb(14 19 17 / 0.14)) calc(var(--rule) - 2px) var(--rule)) local;
+    font-weight: 500;
+    color: var(--navy);
+    background: repeating-linear-gradient(transparent 0 calc(var(--rule) - 2px), var(--rule-ink, rgb(31 42 68 / 0.14)) calc(var(--rule) - 2px) var(--rule)) local;
     outline: none;
   }
   .blank::placeholder,
   .ruled::placeholder {
-    color: rgb(14 19 17 / 0.42);
+    color: rgb(31 42 68 / 0.42);
   }
   .blank:focus {
-    border-color: var(--green);
+    border-color: var(--navy);
   }
   /* Autofilled text keeps the letter's own paper and ink instead of the browser's blue box. */
   .blank:autofill {
-    -webkit-text-fill-color: var(--green);
-    box-shadow: inset 0 0 0 100px var(--paper);
+    -webkit-text-fill-color: var(--navy);
+    box-shadow: inset 0 0 0 100px var(--sheet);
   }
   .ruled:focus {
-    --rule-ink: rgb(10 97 80 / 0.5);
+    --rule-ink: rgb(31 42 68 / 0.5);
   }
   .blank[aria-invalid="true"] {
     border-color: #a8401f;
@@ -855,7 +928,7 @@ html.is-splash [data-logo] {
   .topic span {
     display: block;
     padding: 0.42em 0.95em;
-    border: 1px solid rgb(14 19 17 / 0.3);
+    border: 1px solid rgb(31 42 68 / 0.3);
     border-radius: 999px;
     font-size: clamp(15px, 1.2cqw, 18px);
     line-height: 1.35;
@@ -868,12 +941,12 @@ html.is-splash [data-logo] {
     border-color: var(--ink);
   }
   .topic input:checked + span {
-    border-color: var(--green);
-    background: var(--green);
-    color: var(--sand);
+    border-color: var(--navy);
+    background: var(--navy);
+    color: var(--paper);
   }
   .topic input:focus-visible + span {
-    outline: 2px solid var(--green);
+    outline: 2px solid var(--navy);
     outline-offset: 3px;
   }
 
@@ -895,7 +968,7 @@ html.is-splash [data-logo] {
     position: absolute;
     inset: auto 0 calc(100% - 1px);
     height: 46%;
-    background: var(--green-deep);
+    background: var(--navy-deep);
     clip-path: polygon(0 100%, 50% 0, 100% 100%);
     transform: scaleY(0);
     transform-origin: bottom;
@@ -904,11 +977,11 @@ html.is-splash [data-logo] {
     z-index: 3;
     font-size: 12px;
     border: 9px solid transparent;
-    color: var(--sand);
+    color: var(--paper);
     background:
-      linear-gradient(var(--green), var(--green)) padding-box,
-      repeating-linear-gradient(-45deg, var(--sand) 0 12px, var(--green) 12px 24px, #d9b65f 24px 36px, var(--green) 36px 48px) border-box;
-    box-shadow: 0 30px 50px -28px rgb(8 22 18 / 0.6);
+      linear-gradient(var(--navy), var(--navy)) padding-box,
+      repeating-linear-gradient(-45deg, var(--paper) 0 12px, var(--navy) 12px 24px, var(--gold) 24px 36px, var(--navy) 36px 48px) border-box;
+    box-shadow: 0 30px 50px -28px rgb(20 28 48 / 0.6);
   }
   .env-from {
     position: absolute;
@@ -937,7 +1010,7 @@ html.is-splash [data-logo] {
     top: 5cqw;
     width: 23cqw;
     padding: 1.7cqw;
-    background: var(--paper);
+    background: var(--sheet);
     mask:
       radial-gradient(circle at 50% 50%, #0000 0.75cqw, #000 0.8cqw) -1.15cqw -1.15cqw / 2.3cqw 2.3cqw,
       linear-gradient(#000 0 0) 50% / calc(100% - 2.3cqw) calc(100% - 2.3cqw) no-repeat;
@@ -1009,7 +1082,7 @@ html.is-splash [data-logo] {
   .sign-line {
     position: relative;
     height: clamp(190px, 22cqw, 360px);
-    border-bottom: 1px solid rgb(234 231 220 / 0.55);
+    border-bottom: 1px solid rgb(232 220 200 / 0.55);
   }
   .autograph {
     position: absolute;
@@ -1035,7 +1108,7 @@ html.is-splash [data-logo] {
     font-size: clamp(64px, 11cqw, 180px);
     line-height: 1.1;
     white-space: nowrap;
-    color: rgb(234 231 220 / 0.2);
+    color: rgb(232 220 200 / 0.2);
     transition: opacity 0.4s ease;
   }
   .sign-hint[data-signed] {
@@ -1049,11 +1122,11 @@ html.is-splash [data-logo] {
     font-size: 14px;
   }
   footer :focus-visible {
-    outline-color: var(--sand);
+    outline-color: var(--paper);
   }
 }
 html.js-motion .autograph-stroke {
-  stroke-dasharray: 1 1;
+  stroke-dasharray: 1 2;
   stroke-dashoffset: 1;
 }
 html.js-motion .autograph[data-inview] .autograph-stroke {

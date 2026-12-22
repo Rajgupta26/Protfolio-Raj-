@@ -47,7 +47,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#eae7dc",
+  themeColor: "#e8dcc8",
 };
 
 // 1. Hides reveal targets only when scripts run; falls back to visible if the motion layer

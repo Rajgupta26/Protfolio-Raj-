@@ -58,7 +58,7 @@ export const projects: Project[] = [
       "A website for a Mumbai specialty-chemicals maker: products for six industries, a scroll-told look inside the soaping bath, and trial-sample enquiries.",
     href: "https://www.aevachemicals.com/",
     linkLabel: "View site",
-    art: { src: "/img/aeva-beaker.webp", bg: "#9cc3b0", clip: "/video/aeva-beaker.mp4" },
+    art: { src: "/img/aeva-beaker.webp", bg: "#cdbb9a", clip: "/video/aeva-beaker.mp4" },
   },
   {
     name: "D J Impex",
@@ -76,7 +76,7 @@ export const projects: Project[] = [
       "An online store for Medjool dates finished in 24-karat edible gold: gift boxes, a scroll-to-harvest opening scene, and a cart that checks out on WhatsApp.",
     href: "https://www.sohnpatra.com/",
     linkLabel: "View site",
-    art: { src: "/img/sohnpatra.webp", bg: "#d3a59a", clip: "/video/sohnpatra.mp4" },
+    art: { src: "/img/sohnpatra.webp", bg: "#cdbb9a", clip: "/video/sohnpatra.mp4" },
   },
   {
     name: "Hiring automation",
@@ -86,7 +86,7 @@ export const projects: Project[] = [
     href: "#automation",
     linkLabel: "How I built it",
     bar: "Private project",
-    art: { src: "/img/proj-hr.webp", bg: "#7f9fd0" },
+    art: { src: "/img/proj-hr.webp", bg: "#1f2a44" },
   },
   {
     name: "ZootechX CRM",
@@ -95,7 +95,7 @@ export const projects: Project[] = [
       "Leads to invoices in one place: pipeline, operations, marketing and project delivery, with automated GST billing.",
     href: "https://zootechx-swart.vercel.app/login",
     linkLabel: "View CRM",
-    art: { src: "/img/proj-zootechx-crm.webp", bg: "#2b5f86" },
+    art: { src: "/img/proj-zootechx-crm.webp", bg: "#cdbb9a" },
   },
   {
     name: "Jewelrex AI Studio",
@@ -104,7 +104,7 @@ export const projects: Project[] = [
       "Upload a jewellery photo and take it to the showroom: clean white backgrounds, model and mannequin shots, design blending, inventory match and a shareable catalogue.",
     href: "https://plugin-nine-liard.vercel.app/",
     linkLabel: "Open the app",
-    art: { src: "/img/proj-jewelrex.webp", bg: "#d9b65f", phone: "/img/jewelrex-phone-aligned.webp" },
+    art: { src: "/img/proj-jewelrex.webp", bg: "#1f2a44", phone: "/img/jewelrex-phone-aligned.webp" },
   },
   {
     name: "Reflex Realty CRM",
@@ -113,7 +113,7 @@ export const projects: Project[] = [
       "An AI-first sales CRM for a real-estate team: a drag-and-drop Kanban pipeline, lead notes and enquiry management.",
     href: "https://realestatecrm-chi.vercel.app/",
     linkLabel: "View CRM",
-    art: { src: "/img/proj-reflex-realty.webp", bg: "#c9a46a" },
+    art: { src: "/img/proj-reflex-realty.webp", bg: "#cdbb9a" },
   },
 ];
 
@@ -275,17 +275,16 @@ export const stack = [
 export const contact = {
   lead: "Have a website, CRM or a manual process you'd like automated? I'd love to hear about it.",
   // What the letter is about. `value` is the subject line Raj receives; `stamp` and `tint` dress
-  // the envelope's stamp in the matching Works tile colour. The last one is the default stamp.
+  // the envelope's stamp in a shade of the site's palette. The last one is the default stamp.
   topics: [
-    { value: "A website", label: "a website", stamp: "Website", tint: "#9cc3b0" },
-    { value: "An app", label: "an app", stamp: "App", tint: "#d9b65f" },
-    { value: "A CRM", label: "a CRM", stamp: "CRM", tint: "#7f9fd0" },
-    { value: "An automation", label: "an automation", stamp: "Automation", tint: "#d3a59a" },
-    { value: "Just saying hello", label: "just saying hello", stamp: "Hello", tint: "#dcd8ca" },
+    { value: "A website", label: "a website", stamp: "Website", tint: "#cdbb9a" },
+    { value: "An app", label: "an app", stamp: "App", tint: "#b9a064" },
+    { value: "A CRM", label: "a CRM", stamp: "CRM", tint: "#9aa3b8" },
+    { value: "An automation", label: "an automation", stamp: "Automation", tint: "#dccdb3" },
+    { value: "Just saying hello", label: "just saying hello", stamp: "Hello", tint: "#e8dcc8" },
   ],
 };
 
 export const credits = [
-  { label: "Music: I Really Want to Stay at Your House, Rosa Walton", href: "https://www.youtube.com/results?search_query=rosa+walton+i+really+want+to+stay+at+your+house" },
   { label: "Workstation and 3D photography: Unsplash", href: "https://unsplash.com" },
 ];

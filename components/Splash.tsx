@@ -8,7 +8,7 @@ import {
 } from "./signature-data";
 
 // The signature splash. The ink is the traced logo lettering, revealed through a mask of
-// pen strokes that draw in writing order; then a green flourish underlines it. Timing and
+// pen strokes that draw in writing order; then a navy flourish underlines it. Timing and
 // the exit (the signature flying into the header logo) are driven by the inline script in app/layout.tsx, so they work before React hydrates. Hidden unless
 // <html> has .is-splash.
 export function Splash() {
@@ -45,7 +45,7 @@ export function Splash() {
           className="sig-underline"
           d={SIG_UNDERLINE}
           pathLength={1}
-          stroke="var(--green)"
+          stroke="var(--navy)"
           strokeWidth="11"
           strokeLinecap="round"
           style={{ "--sd": `${SIG_WRITE_END + 0.05}s` } as CSSProperties}

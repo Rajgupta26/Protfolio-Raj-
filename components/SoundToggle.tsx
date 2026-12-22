@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 // Background music: "I Really Want to Stay at Your House" (Rosa Walton). Browsers only allow
-// sound after a click, so this pill (bottom left, after the splash) is what starts it; it also
+// sound after a click, so this pill (bottom left, or a round button bottom right on phones, after the splash) is what starts it; it also
 // pauses and resumes it, and the song pauses while the tab is hidden. If the file isn't in
 // public/audio, the pill stays hidden.
 export const SONG_SRC = "/audio/stay-at-your-house.mp3";
@@ -63,14 +63,14 @@ export function SoundToggle() {
           type="button"
           onClick={toggle}
           aria-pressed={playing}
-          className="sound-toggle caps fixed bottom-5 left-5 z-40 inline-flex items-center gap-2.5 rounded-full border border-ink/15 bg-paper/85 px-4 py-2.5 text-[12px] leading-none text-ink shadow-[0_6px_24px_-12px_rgba(14,19,17,0.35)] backdrop-blur transition-colors duration-300 hover:border-ink md:bottom-6 md:left-6"
+          className="sound-toggle caps fixed bottom-5 left-5 z-40 inline-flex items-center gap-2.5 rounded-full border border-ink/15 bg-paper px-4 py-2.5 max-md:left-auto max-md:right-4 max-md:size-11 max-md:justify-center max-md:p-0 md:bg-paper/85 text-[12px] leading-none text-ink shadow-[0_6px_24px_-12px_rgba(31,42,68,0.35)] md:backdrop-blur transition-colors duration-300 hover:border-ink md:bottom-6 md:left-6"
         >
           <span aria-hidden="true" className="sound-bars" data-playing={playing ? "" : undefined}>
             <i />
             <i />
             <i />
           </span>
-          {playing ? "Sound on" : "Sound off"}
+          <span className="max-md:sr-only">{playing ? "Sound on" : "Sound off"}</span>
         </button>
       ) : null}
     </>

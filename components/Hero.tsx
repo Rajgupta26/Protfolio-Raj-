@@ -49,7 +49,7 @@ function RibbonFront() {
 function CodeGlyph() {
   return (
     <svg viewBox="0 0 200 164" className="h-auto w-full" aria-hidden="true">
-      <g fill="none" stroke="var(--green)" strokeWidth="21" strokeLinecap="round" strokeLinejoin="round">
+      <g fill="none" stroke="var(--navy)" strokeWidth="21" strokeLinecap="round" strokeLinejoin="round">
         <path className="ribbon-path" pathLength={1} d="M58 36 14 82l44 46" style={{ "--d": "1.15s" } as CSSProperties} />
         <path className="ribbon-path" pathLength={1} d="M118 12 84 152" style={{ "--d": "1.3s" } as CSSProperties} />
         <path className="ribbon-path" pathLength={1} d="M142 36l44 46-44 46" style={{ "--d": "1.45s" } as CSSProperties} />
@@ -65,15 +65,15 @@ function NowLine({ className = "" }: { className?: string }) {
       href={person.now.href}
       target="_blank"
       rel="noopener"
-      className={`group flex items-start gap-[0.7em] text-green ${className}`}
+      className={`group flex items-start gap-[0.7em] text-navy ${className}`}
     >
       <span className="relative mt-[0.45em] inline-flex size-[0.55em] shrink-0" aria-hidden="true">
-        <span className="absolute inset-0 animate-ping rounded-full bg-green/50" />
-        <span className="relative size-full rounded-full bg-green" />
+        <span className="absolute inset-0 animate-ping rounded-full bg-navy/50" />
+        <span className="relative size-full rounded-full bg-navy" />
       </span>
       <span>
         Now: {person.now.role} at{" "}
-        <span className="underline decoration-green/30 underline-offset-4 transition-colors group-hover:decoration-green">
+        <span className="underline decoration-navy/30 underline-offset-4 transition-colors group-hover:decoration-navy">
           {person.now.org}
         </span>
       </span>
@@ -84,7 +84,7 @@ function NowLine({ className = "" }: { className?: string }) {
 export function Hero() {
   return (
     <section id="top" className="px-[var(--gutter)] pt-[var(--gutter)]">
-      <div className="panel hero relative overflow-hidden" data-hero>
+      <div className="panel hero relative bg-paper overflow-hidden" data-hero>
         <RibbonBack />
 
         <h1 className="sr-only">
@@ -101,12 +101,12 @@ export function Hero() {
         </p>
 
         <div aria-hidden="true">
-          <p className="display hero-l1 hero-full text-green" data-hero-x="-1">
+          <p className="display hero-l1 hero-full text-navy" data-hero-x="-1">
             <span className="block" data-reveal="words" data-inview="" style={{ "--d": "150ms" } as CSSProperties}>
               <Words text="Full" />
             </span>
           </p>
-          <p className="display hero-l1 hero-stack text-green" data-hero-x="1">
+          <p className="display hero-l1 hero-stack text-navy" data-hero-x="1">
             <span className="block" data-reveal="words" data-inview="" style={{ "--d": "250ms" } as CSSProperties}>
               <Words text="Stack" />
             </span>
@@ -128,7 +128,7 @@ export function Hero() {
         </div>
 
         <p
-          className="display hero-dev text-green"
+          className="display hero-dev"
           aria-hidden="true"
           data-hero-y="-0.08"
         >
@@ -165,13 +165,13 @@ export function Hero() {
       </div>
 
       {/* Phones: the intro and links sit under the panel instead of beside the type. */}
-      <div className="caps flex flex-col gap-6 px-[14px] pb-2 pt-7 text-[13px] md:hidden">
+      <div className="caps flex flex-col gap-6 pb-2 pt-7 text-[13px] md:hidden">
         <p className="max-w-[34ch]">{person.intro}</p>
         <NowLine />
-        <ul className="flex flex-wrap gap-x-6 gap-y-2">
+        <ul className="-my-2 flex flex-wrap gap-x-6">
           {socials.map((s) => (
             <li key={s.label}>
-              <a href={s.href} target={s.href.startsWith("http") ? "_blank" : undefined} rel="noopener" className="inline-flex items-center gap-1 underline decoration-line underline-offset-4">
+              <a href={s.href} target={s.href.startsWith("http") ? "_blank" : undefined} rel="noopener" className="inline-flex items-center gap-1 py-2 underline decoration-line underline-offset-4">
                 {s.label} <Arrow />
               </a>
             </li>

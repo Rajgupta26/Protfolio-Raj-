@@ -22,8 +22,8 @@ function ShotArt({ project, src, bg }: { project: Project; src: string; bg: stri
         }`}
         data-speed="-0.05"
       >
-        <div className="overflow-hidden rounded-[6px] bg-white shadow-[0_34px_60px_-24px_rgba(8,22,18,.55)] ring-1 ring-black/10">
-          <div className="flex h-[22px] items-center gap-[5px] border-b border-black/10 bg-[#f6f5f1] px-2.5">
+        <div className="overflow-hidden rounded-[6px] bg-white shadow-[0_34px_60px_-24px_rgba(20,28,48,.55)] ring-1 ring-black/10">
+          <div className="flex h-[22px] items-center gap-[5px] border-b border-black/10 bg-[#f7f1e5] px-2.5">
             <span className="size-[7px] rounded-full bg-black/15" />
             <span className="size-[7px] rounded-full bg-black/15" />
             <span className="size-[7px] rounded-full bg-black/15" />
@@ -67,7 +67,7 @@ function PhoneArt({ project, src, bg }: { project: Project; src: string; bg: str
     <div className="absolute inset-0" style={{ background: bg }}>
       <div className="absolute inset-0 grid place-items-center">
       <div className="w-[51%]" data-speed="-0.03">
-        <div className="rounded-[clamp(1.6rem,2.7cqw,2.8rem)] bg-[#0b0d0c] p-[3.6%] shadow-[0_40px_70px_-30px_rgba(8,22,18,.7)] transition-transform duration-700 ease-[cubic-bezier(.2,.7,.1,1)] group-hover:-translate-y-[3%]">
+        <div className="rounded-[clamp(1.6rem,2.7cqw,2.8rem)] bg-[#0b0d0c] p-[3.6%] shadow-[0_40px_70px_-30px_rgba(20,28,48,.7)] transition-transform duration-700 ease-[cubic-bezier(.2,.7,.1,1)] group-hover:-translate-y-[3%]">
           <div className="relative overflow-hidden rounded-[clamp(1.3rem,2.25cqw,2.35rem)] bg-white">
             <Image
               src={src}
@@ -115,7 +115,7 @@ function Tile({ project, ratio, delay, tall = false }: { project: Project; ratio
           <span className="inline-flex items-center gap-1.5 text-ink">
             {project.linkLabel} <Arrow />
           </span>
-          <span className="rounded-full bg-green px-2.5 py-1 leading-none text-sand">{project.kind}</span>
+          <span className="rounded-full bg-navy px-2.5 py-1 leading-none text-paper">{project.kind}</span>
         </p>
       </div>
     </a>
@@ -133,9 +133,12 @@ export function Works() {
       <div className="cq">
         <div className="grid gap-y-16 md:grid-cols-[27.5fr_30.2fr_27.5fr] md:gap-x-[7.3cqw]">
           <div className="flex flex-col gap-[clamp(48px,6cqw,96px)]">
-            <h2 className="display text-[clamp(84px,12.4cqw,220px)] text-green" data-reveal="words">
+            <h2 className="display text-[clamp(84px,12.4cqw,220px)] text-navy" data-reveal="words">
               <Words text="Works" />
             </h2>
+            <p className="caps -mt-5 max-w-[34ch] text-[13px] text-ink md:hidden" data-reveal="up">
+              {worksIntro}
+            </p>
             {col1.map((p, i) => (
               <Tile key={p.name} project={p} ratio="4 / 3.3" delay={i * 60} />
             ))}
@@ -155,7 +158,7 @@ export function Works() {
           </div>
 
           <div className="flex flex-col gap-[clamp(48px,6cqw,96px)]">
-            <p className="caps max-w-[32ch] pt-[1cqw] text-[13px] text-ink md:text-[clamp(12px,1.02cqw,15px)]" data-reveal="up">
+            <p className="caps hidden max-w-[32ch] pt-[1cqw] text-ink md:block md:text-[clamp(12px,1.02cqw,15px)]" data-reveal="up">
               {worksIntro}
             </p>
             {col3.map((p, i) => (
@@ -176,8 +179,8 @@ function Beyond() {
     <div id="beyond" className="mt-[clamp(90px,10cqw,170px)] scroll-mt-[var(--header-h)] border-t border-ink pt-[clamp(56px,7cqw,120px)]">
       <div className="grid gap-y-10 md:grid-cols-[57.7fr_27.5fr] md:gap-x-[7.3cqw]">
         <div>
-          <p className="caps text-[12px] text-green" data-reveal="up">More than websites</p>
-          <h2 className="display mt-3 text-[clamp(64px,9cqw,170px)] text-green" data-reveal="words">
+          <p className="caps text-[12px] text-navy" data-reveal="up">More than websites</p>
+          <h2 className="display mt-3 text-[clamp(64px,9cqw,170px)] text-navy" data-reveal="words">
             <Words text="Beyond the browser" />
           </h2>
         </div>
@@ -189,7 +192,7 @@ function Beyond() {
       <div className="mt-[clamp(48px,6cqw,96px)] grid gap-y-16 md:grid-cols-2 md:gap-x-[7.3cqw]">
         {beyond.groups.map((g) => (
           <section key={g.title} data-reveal="up">
-            <h3 className="caps flex items-baseline justify-between border-b border-ink pb-3 text-[12px] text-green">
+            <h3 className="caps flex items-baseline justify-between border-b border-ink pb-3 text-[12px] text-navy">
               {g.title}
               <span className="text-mute">{String(g.items.length).padStart(2, "0")}</span>
             </h3>
@@ -197,7 +200,7 @@ function Beyond() {
               {g.items.map((it) => (
                 <li key={it.name} className="border-b border-line">
                   <div className="group py-5">
-                      <h4 className="display text-[clamp(22px,1.9vw,30px)] text-ink transition-colors duration-300 group-hover:text-green">
+                      <h4 className="display text-[clamp(22px,1.9vw,30px)] text-ink transition-colors duration-300 group-hover:text-navy">
                         {it.name}
                       </h4>
                       <p className="mt-1.5 max-w-[56ch] text-[13px] leading-relaxed text-mute">{it.text}</p>
